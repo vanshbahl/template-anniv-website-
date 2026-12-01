@@ -1,0 +1,18 @@
+# OS and editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# Dependencies and logs
+node_modules/
+*.log
+
+# Environment files
+.env
+.env.*
+
+# Chat exports (if you use one to work out your stats, keep it out of the repo)
+*WhatsApp*chat*.txt
+_chat.txt

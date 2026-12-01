@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#fcfaf8">
+  <title>Happy Anniversary ❤️</title>
+  <meta name="description" content="A private invitation for a very special person.">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="icon" href="MEDIA/favicon/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Background Elements -->
+  <canvas class="background-container" id="bg-canvas"></canvas>
+
+  <main id="app">
+    <!-- Page 1: Invitation -->
+    <section id="page1" class="page active">
+      <div class="content-wrapper">
+        <h1 class="title" data-cfg="intro.title"></h1>
+        <p class="subtitle" data-cfg="intro.subtitle"></p>
+        
+        <div class="glass-card invitation-card">
+          <div class="card-icon">✨</div>
+          <h2 class="card-title" data-cfg="intro.cardTitle"></h2>
+          <p class="card-desc" data-cfg="intro.cardText"></p>
+        </div>
+
+        <button id="begin-btn" class="primary-btn" data-cfg="intro.button"></button>
+      </div>
+    </section>
+
+    <!-- Page 2: Verification -->
+    <section id="page2" class="page">
+      <div class="content-wrapper">
+        <h1 class="title small-title" data-cfg="password.title"></h1>
+        <p class="subtitle" data-cfg="password.subtitle"></p>
+        
+        <div class="glass-card verification-card" id="verify-card">
+          <p class="pin-label" data-cfg="password.label"></p>
+          <p class="pin-placeholder" data-cfg="password.hint"></p>
+          
+          <div class="pin-display" id="pin-display">
+            <!-- 6 empty hearts -->
+            <span class="heart-dot">♡</span>
+            <span class="heart-dot">♡</span>
+            <span class="heart-dot">♡</span>
+            <span class="heart-dot">♡</span>
+            <span class="heart-dot">♡</span>
+            <span class="heart-dot">♡</span>
+          </div>
+
+          <div class="error-message" id="error-message"></div>
+          <div class="success-message" id="success-message">
+            <span data-cfg="password.successText"></span><br><span data-cfg="password.welcomeLine"></span>
+          </div>
+
+          <div class="keypad" id="keypad">
+            <button class="key">1</button>
+            <button class="key">2</button>
+            <button class="key">3</button>
+            <button class="key">4</button>
+            <button class="key">5</button>
+            <button class="key">6</button>
+            <button class="key">7</button>
+            <button class="key">8</button>
+            <button class="key">9</button>
+            <button class="key empty"></button>
+            <button class="key">0</button>
+            <button class="key delete">⌫</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Page 3: Identity Scan -->
+    <section id="page3" class="page">
+      <div class="content-wrapper">
+        <div class="glass-card identity-card" id="identity-card">
+          <div class="card-icon">💖</div>
+          <h2 class="card-title" data-cfg="identity.title"></h2>
+          <p class="card-desc" data-cfg="identity.subtitle"></p>
+
+          <div class="profiles-container" id="profiles-container">
+            <!-- Name cards are built from config.js (identity.decoys + partnerName) -->
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Page 4: Magical -->
+    <section id="page4" class="page">
+      <div class="content-wrapper">
+        <div class="glass-card magical-card">
+          <h1 class="title small-title" data-cfg="unlocked.title"></h1>
+          <p class="subtitle" data-cfg="unlocked.subtitle"></p>
+          
+          <div class="typewriter-container" id="typewriter"></div>
+          
+          <div class="magical-action" id="magical-action">
+            <button id="story-btn" class="primary-btn heartbeat-btn" data-cfg="unlocked.button"></button>
+            <p class="tiny-text" data-cfg="unlocked.buttonHint"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Page 5: Memory Vault -->
+    <section id="page5" class="page">
+      <div class="content-wrapper">
+        <div class="glass-card vault-card" id="vault-card">
+          <div class="vault-icon">❤️</div>
+          <h2 class="vault-heading" data-cfg="vault.heading"></h2>
+          <div class="vault-body" id="vault-body">
+            <!-- Paragraphs built from config.js (vault.paragraphs + vault.quiet) -->
+          </div>
+          <div class="vault-action" id="vault-action">
+            <button id="vault-btn" class="primary-btn heartbeat-btn" data-cfg="vault.button"></button>
+            <p class="tiny-text" data-cfg="vault.buttonHint"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Page 6: Memory Vault Viewer -->
+    <section id="page6" class="page mv-page">
+      <div class="mv-wrapper">
+
+        <!-- Date & Chapter label -->
+        <div class="mv-header">
+          <p class="mv-date" id="mv-date"></p>
+          <p class="mv-chapter" id="mv-chapter"></p>
+        </div>
+
+        <!-- Media Card (universal fixed-ratio frame) -->
+        <div class="mv-card-shell" id="mv-card-shell">
+          <!-- Floating sparkles injected by JS -->
+          <div class="mv-media-frame" id="mv-media-frame">
+            <!-- img or video injected by JS -->
+          </div>
+          <!-- Video tap hint -->
+          <div class="mv-vid-hint hidden" id="mv-vid-hint">🔊 Tap for sound</div>
+        </div>
+
+        <!-- Caption -->
+        <div class="mv-caption-area">
+          <span class="mv-heart-icon">♡</span>
+          <p class="mv-caption" id="mv-caption" data-cfg="defaultCaption"></p>
+        </div>
+
+        <!-- Navigation -->
+        <div class="mv-nav-row">
+          <button class="mv-nav-btn" id="mv-prev" aria-label="Previous">←</button>
+          <span class="mv-counter" id="mv-counter"></span>
+          <button class="mv-nav-btn" id="mv-next" aria-label="Next">→</button>
+        </div>
+
+        <!-- Progress bar -->
+        <div class="mv-progress-track">
+          <div class="mv-progress-fill" id="mv-progress-fill"></div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Ending Card (injected by JS, hidden initially) -->
+    <section id="page-ending" class="page ending-page">
+      <div class="content-wrapper">
+        <div class="glass-card ending-card">
+          <div class="ending-icon">❤️</div>
+          <h2 class="ending-heading" data-cfg="memoriesEnd.heading"></h2>
+          <p class="ending-sub" data-cfg="memoriesEnd.text"></p>
+          <div class="ending-actions">
+            <button id="replay-btn" class="secondary-btn" data-cfg="memoriesEnd.replay"></button>
+            <button id="ending-continue-btn" class="primary-btn" data-cfg="memoriesEnd.continue"></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Page 7: The Future Book -->
+    <section id="page7" class="page future-page">
+      <div class="content-wrapper future-wrapper">
+        <div class="future-intro" id="future-intro"></div>
+        
+        <div class="future-carousel-wrapper hidden" id="future-carousel-wrapper">
+          <button class="future-nav-btn prev-btn" id="future-prev" aria-label="Previous" disabled>←</button>
+          <div class="future-cards-container" id="future-cards-container">
+            <!-- Cards built from config.js (future.cards) -->
+          </div>
+          <button class="future-nav-btn next-btn" id="future-next" aria-label="Next">→</button>
+        </div>
+
+        <div class="future-outro hidden" id="future-outro">
+          <p class="outro-text" data-cfg="future.outro"></p>
+          <button id="future-continue-btn" class="primary-btn heartbeat-btn" data-cfg="future.button"></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Page 8: Spin the Wheel & Gift Reveal -->
+    <section id="page8" class="page spin-page">
+
+      <!-- Phase 1 & 3: Wheel Area -->
+      <div class="spin-wrapper" id="spin-wrapper">
+        <div class="glass-card spin-intro-card">
+          <h2 class="spin-title" data-cfg="wheel.title"></h2>
+          <p class="spin-subtitle" id="spin-subtitle" data-cfg="wheel.subtitle"></p>
+        </div>
+
+        <div class="wheel-scene" id="wheel-scene">
+          <div class="wheel-glow-ring" id="wheel-glow-ring">
+            <canvas id="spin-canvas" width="300" height="300"></canvas>
+          </div>
+          <!-- CSS-drawn pointer -->
+          <div class="wheel-pointer-wrap">
+            <div class="wheel-pointer"></div>
+          </div>
+        </div>
+
+        <button id="spin-btn" class="primary-btn heartbeat-btn">Spin</button>
+        <p class="spin-remaining" id="spin-remaining">3 spins remaining</p>
+      </div>
+
+      <!-- Phase 2: Reward Popup -->
+      <div class="spin-popup hidden" id="spin-popup">
+        <div class="glass-card spin-reward-card">
+          <div class="reward-icon" id="reward-icon"></div>
+          <h3 class="reward-title" id="reward-title"></h3>
+          <p class="reward-desc" id="reward-desc"></p>
+          <button id="reward-claim-btn" class="primary-btn small-btn">Claim ❤️</button>
+        </div>
+      </div>
+
+      <!-- Phase 4: Gift Box (materialises in same position as wheel) -->
+      <div class="gift-wrapper hidden" id="gift-wrapper">
+        <div class="gift-box" id="gift-box">
+          <div class="gift-lid" id="gift-lid">
+            <div class="gift-ribbon-cross"></div>
+          </div>
+          <div class="gift-body">
+            <div class="gift-ribbon-cross"></div>
+          </div>
+          <div class="gift-bow" id="gift-bow">🎀</div>
+          <div class="gift-tag">Open me ❤️</div>
+        </div>
+      </div>
+
+      <!-- Phase 5: Letter -->
+      <div class="letter-wrapper hidden" id="letter-wrapper">
+        <div class="glass-card letter-card">
+          <h2 class="letter-title" data-cfg="wheel.noteTitle"></h2>
+          <div class="letter-body" id="letter-body">
+            <!-- Paragraphs injected by JS, each fades in individually -->
+          </div>
+          <button id="letter-continue-btn" class="primary-btn heartbeat-btn hidden">Continue ❤️</button>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- Page 9: Our Story in Numbers -->
+    <section id="page9" class="page numbers-page">
+      <!-- Built from config.js (numbers). Set numbers.enabled = false to skip it. -->
+    </section>
+
+    <!-- Page 10: Final Letter (Envelope Experience) -->
+    <section id="page-letter" class="page letter-page">
+
+      <!-- State 1: Sealed envelope -->
+      <div class="fl-scene" id="fl-scene">
+
+        <p class="fl-teaser" id="fl-teaser" data-cfg="letter.teaser"></p>
+
+        <div class="fl-envelope-wrap" id="fl-envelope-wrap" role="button" aria-label="Open the letter" tabindex="0">
+          <!-- Glow halo behind envelope -->
+          <div class="fl-glow"></div>
+
+          <!-- The envelope itself -->
+          <div class="fl-envelope" id="fl-envelope">
+            <!-- Back of envelope (behind everything) -->
+            <div class="fl-env-back"></div>
+
+            <!-- Left and right triangular flaps -->
+            <div class="fl-env-flap fl-env-flap--left"></div>
+            <div class="fl-env-flap fl-env-flap--right"></div>
+            <div class="fl-env-flap fl-env-flap--bottom"></div>
+
+            <!-- Top flap (opens upward) -->
+            <div class="fl-env-flap fl-env-flap--top" id="fl-env-top"></div>
+
+            <!-- Wax seal (shown while sealed) -->
+            <div class="fl-seal" id="fl-seal">❤️</div>
+
+            <!-- Paper inside envelope (peeks then slides out) -->
+            <div class="fl-paper-wrap" id="fl-paper-wrap">
+              <div class="fl-paper" id="fl-paper">
+                <div class="fl-letter-body" id="fl-letter-body">
+                  <!-- Letter text injected by JS -->
+                </div>
+                <!-- Close button — appears when scrolled to the bottom -->
+                <div class="fl-close-bar" id="fl-close-bar">
+                  <button class="fl-close-btn" id="fl-close-btn" data-cfg="letter.closeButton"></button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <p class="fl-tap-hint" id="fl-tap-hint">Tap to open ✨</p>
+        </div>
+
+      </div>
+
+      <!-- State 2: Thank-you screen — shown after closing the letter -->
+      <div class="fl-thankyou" id="fl-thankyou">
+        <div class="fl-ty-inner">
+          <div class="fl-ty-hearts" id="fl-ty-hearts" aria-hidden="true"></div>
+          <p class="fl-ty-emoji">💌</p>
+          <h2 class="fl-ty-heading" data-cfg="thankYou.heading"></h2>
+          <p class="fl-ty-body" data-cfg="thankYou.text"></p>
+          <p class="fl-ty-sig" id="fl-ty-sig"></p>
+          <div class="fl-ty-actions">
+            <button id="final-replay-btn" class="primary-btn" data-cfg="thankYou.replay"></button>
+            <button id="final-home-btn" class="secondary-btn" data-cfg="thankYou.home"></button>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- Vault: Decryption Intro Overlay -->
+  <div class="decrypt-overlay" id="decrypt-overlay">
+    <div class="decrypt-lines" id="decrypt-lines"></div>
+  </div>
+
+
+
+  <!-- Video Fullscreen Modal -->
+  <div class="vid-modal" id="vid-modal">
+    <button class="vid-modal-close" id="vid-modal-close" aria-label="Close">✕</button>
+    <video id="vid-modal-player" playsinline></video>
+  </div>
+
+  <!-- Cinematic Overlay: Phase 1 – Scanning -->
+  <div class="cinematic-overlay" id="scan-overlay">
+    <div class="cin-card" id="cin-scan-card">
+      <div class="cin-spinner" id="cin-spinner"></div>
+      <div class="cin-progress-wrap">
+        <div class="cin-progress-bar" id="cin-progress-bar"></div>
+      </div>
+      <div class="cin-lines" id="cin-lines"></div>
+    </div>
+  </div>
+
+  <!-- Cinematic Overlay: Phase 2 – Welcome (fake success) -->
+  <div class="cinematic-overlay" id="welcome-overlay">
+    <div class="cin-card" id="cin-welcome-card">
+      <div class="cin-big-icon" id="cin-welcome-icon">💖</div>
+      <h2 class="cin-title" id="cin-welcome-title">Identity Verified</h2>
+      <p class="cin-welcome-name" id="cin-welcome-name"></p>
+    </div>
+  </div>
+
+  <!-- Cinematic Overlay: Phase 3 – Final Check -->
+  <div class="cinematic-overlay" id="final-overlay">
+    <div class="cin-card" id="cin-final-card">
+      <div class="cin-final-lines" id="cin-final-lines"></div>
+      <div class="cin-mini-spinner" id="cin-mini-spinner"></div>
+    </div>
+  </div>
+
+  <!-- Cinematic Overlay: Phase 4 – Result -->
+  <div class="cinematic-overlay" id="result-overlay">
+    <div class="cin-card" id="cin-result-card">
+      <div class="cin-big-icon" id="cin-result-icon">💖</div>
+      <h2 class="cin-title" id="cin-result-title"></h2>
+      <div class="cin-result-lines" id="cin-result-lines"></div>
+      <div class="cin-result-action" id="cin-result-action"></div>
+    </div>
+  </div>
+
+  <!-- Global Back Button -->
+  <button id="global-back-btn" class="glass-nav-btn hidden" aria-label="Back">← Back</button>
+
+
+
+  <!-- config.js holds everything personal. config-render.js puts it on the page. -->
+  <script src="config.js"></script>
+  <script src="config-render.js"></script>
+  <script src="script.js"></script>
+  <script src="memory-vault.js"></script>
+  <script src="numbers.js"></script>
+</body>
+</html>
